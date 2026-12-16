@@ -7,10 +7,10 @@ window.CATALOG = {
   models: {
     pan: {
       manufacturer: "Panasonic", model_id: "WEG5001K", device_type: "sw_1way",
-      spec: "16AX / 250 V (ตามที่ ChatGPT รวบรวม ยังไม่ได้ตรวจซ้ำกับเอกสารผู้ผลิต)",
+      spec: "16AX 250V~ สวิตช์ขั้วเดียว แบบเสียบสาย (Quick Connect) สายทองแดงแข็ง 1.5–4.0 ตร.มม. (ตามแบบของผู้ผลิต)",
       sources: [
         { kind: "manufacturer", label: "หน้าสินค้า Panasonic", url: "https://electricworks.panasonic.com/th/th/products/waydsiiriiy/weg5001k/" },
-        { kind: "manufacturer", label: "เอกสารขนาด (PDF)", url: "https://electricworks.panasonic.com/th/system/files/media/files/WEG5001K_DR.pdf" },
+        { kind: "manufacturer", label: "แบบรุ่น (PDF) พิกัดและขนาดสาย", url: "https://electricworks.panasonic.com/th/system/files/media/files/WEG5001K_DR.pdf" },
         { kind: "shop", label: "HomePro (ภาพสินค้า)", url: "https://www.homepro.co.th/p/95261" }
       ],
       verification_status: "pending", terminals: [], rear_view: null, revision: 1, reviewer: null, verified_date: null
@@ -264,3 +264,38 @@ window.CATALOG = {
     "br176390": {"manufacturer": "Schneider", "model_id": "VSC 6T", "device_type": "breaker", "amps": 20, "poles": 1, "in_stock": null, "spec": "20 A / 1 โพล (ตามหน้าหมวด HomePro ยังไม่ได้ตรวจกับเอกสารผู้ผลิต)", "sources": [{"kind": "shop", "label": "HomePro", "url": "https://www.homepro.co.th/p/176390"}], "verification_status": "pending", "terminals": [], "rear_view": null, "revision": 1, "reviewer": null, "verified_date": null}
   }
 };
+
+// ===== เอกสารผู้ผลิตที่อ่านแล้ว (ใช้ยืนยัน "ชื่อขั้ว" ไม่ใช่ตำแหน่งรู) =====
+// kind "schematic" = ผังต่อสาย (วงจร) ที่ผู้ผลิตวาด บอกชื่อขั้วและเส้นทางสาย แต่ไม่ใช่ภาพด้านหลังที่บอกตำแหน่งรูจริง
+window.CATALOG.docs = [
+  {
+    id: "se_TME83060", manufacturer: "Schneider",
+    label: "ใบติดตั้ง Schneider TME83060 (AvatarOn A สวิตช์ แบบเสียบสาย push-in)",
+    url: "https://download.se.com/files?p_enDocType=Instruction+sheet&p_Doc_Ref=TME83060",
+    read_date: "2026-12-16",
+    covers: ["M3T31_E1F_WE", "A7031F", "A7032F", "A7033F", "A7031_2", "A7032_2", "A7033_2"],
+    schematic: {
+      sw_1way: { labels: [["COM", "ไฟเข้า (ต่อ L จากต้นทาง)"], ["L", "ไฟออก (ไปหลอด)"]] },
+      sw_2way: { labels: [["COM", "ขั้วร่วม (ตัวที่ 1 = L จากต้นทาง, ตัวที่ 2 = ไปหลอด)"], ["L1", "ทางเลือก 1"], ["L2", "ทางเลือก 2"]], pairing: "ต่อสายคู่ระหว่างสวิตช์ L1 กับ L1 และ L2 กับ L2" }
+    },
+    facts: [
+      "ปอกสายยาวประมาณ 13 มม.",
+      "แบบ push-in ให้ใช้สายแข็ง (rigid) เท่านั้น",
+      "พิกัด 16AX 250V~ (รุ่นตามรายการในใบติดตั้ง)",
+      "ใบติดตั้งระบุ: ต้องติดตั้งโดยช่างไฟที่มีคุณสมบัติ และปิดแหล่งจ่ายไฟขณะติดตั้ง"
+    ]
+  },
+  {
+    id: "pan_WEG5001K_DR", manufacturer: "Panasonic",
+    label: "แบบรุ่น Panasonic WEG5001K (Specification Drawing)",
+    url: "https://electricworks.panasonic.com/th/system/files/media/files/WEG5001K_DR.pdf",
+    read_date: "2026-12-16",
+    covers: ["WEG5001K"],
+    schematic: null,
+    facts: [
+      "พิกัด 16AX 250V~ สวิตช์ขั้วเดียว (single pole) แบบ Quick Connect Terminal",
+      "สายที่ใช้ได้: ทองแดงแบบแข็ง (เดี่ยวหรือตีเกลียว) 1.5–4.0 ตร.มม.",
+      "แบบนี้ไม่มีชื่อขั้วหรือตำแหน่งรูต่อสาย"
+    ]
+  }
+];
